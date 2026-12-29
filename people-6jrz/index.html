@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>ClearSide</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#022636;font:400 18px/1.5 "Helvetica Neue",Arial,sans-serif}p{max-width:30ch;padding:24px;text-align:center}</style></head>
+<body><p id="m"></p><script>
+(async function(){var m=document.getElementById('m'),code=location.hash.slice(1);
+function no(){m.textContent='This page is private. Please open the full link from Michael\'s message.'}
+addEventListener('hashchange',function(){location.reload()},{once:true});
+if(!code)return no();
+m.textContent='Opening your page';
+var all;
+try{var got=await Promise.all(["a242f1-1.bin","a242f1-2.bin","a242f1-3.bin"].map(async function(n){var r=await fetch(n);if(!r.ok)throw 0;return new Uint8Array(await r.arrayBuffer())}));
+all=new Uint8Array(got.reduce(function(a,x){return a+x.length},0));var at=0;got.forEach(function(x){all.set(x,at);at+=x.length})}
+catch(e){m.textContent='The page did not load. Please refresh to try again.';return}
+try{var d=function(s){return Uint8Array.from(atob(s),function(x){return x.charCodeAt(0)})},S=crypto.subtle;
+var k=await S.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+k=await S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d('HSXP0UIZGng3aFS/k1QhjA=='),iterations:200000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+var t=new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:d('hEec1hoiAmlU/xOy')},k,all));
+document.open();document.write(t);document.close()}catch(e){no()}})();
+</script></body></html>
